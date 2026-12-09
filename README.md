@@ -67,6 +67,23 @@ Pause on a note and sing: the readout shows the cents from that note, so you can
 
 Notes are shown as sounding pitch. Use headphones with the guide tone, otherwise the microphone hears it too.
 
+## Android app
+
+Pitch can also be built as an Android app (a Capacitor wrapper around the same files). GitHub builds the APK for free; you never need Android Studio.
+
+One-time setup: under the repository's **Settings, Secrets and variables, Actions**, add four secrets. They hold the signing key that all your apps share, so every new APK installs over the previous one:
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | the key file, encoded as one line of text |
+| `ANDROID_KEYSTORE_PASSWORD` | the key file's password |
+| `ANDROID_KEY_ALIAS` | the key's name inside the file |
+| `ANDROID_KEY_PASSWORD` | the key's password |
+
+Then open the **Actions** tab, run **Build APK** (it also runs on every push to `main`), and download the **pitch-debug-apk** artifact from the finished run. It is a zip with `app-debug.apk` inside. Copy it to the phone, open it, allow the install once, and allow the microphone when asked.
+
+Keep the key file out of the repository: this repository is public, and anyone with the key could sign an app that replaces yours. The website is served from the repository root as before; `scripts/prepare_www.sh` copies the files the app needs into `www/` for the build.
+
 ## Hosting
 
 The microphone only works on `https://` pages or on `localhost`. With GitHub Pages:
