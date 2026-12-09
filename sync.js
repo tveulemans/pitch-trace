@@ -1,4 +1,4 @@
-/* Sync for Pitch Trace: keeps songs, progress and a few settings in one JSON file (data.json) in a private
+/* Sync for Pitch: keeps songs, progress and a few settings in one JSON file (data.json) in a private
  * GitHub repository, through the GitHub contents API. Two devices merge their data, so nothing is lost when
  * you practise on both. The merge rules are pure functions so they can be tested without a browser. */
 (function (root) {

@@ -499,8 +499,8 @@
     c.closePath();
   }
 
-  const MONO = 'ui-monospace, Menlo, Consolas, monospace';
-  const SANS = '"Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif';
+  const MONO = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif';   // small canvas labels: Inter reads better than Space Grotesk at 10 to 11 px
+  const SANS = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif';
 
   /* The line being sung, in large type above the controls: the current syllable is highlighted, the next line is dimmed.
      MIDI has no line breaks, so a new line starts after a rest, after a "/" marker, after sentence punctuation, or when the line gets long. */

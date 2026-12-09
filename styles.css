@@ -1,39 +1,13 @@
   /* Layout: one-screen instrument. Readout and cents meter on top, the scrolling trace fills the middle, playback and controls sit at the bottom. */
+  /* Pitch's own names point at the shared kit tokens (kit/kit.css), so the canvas code keeps reading the same variables. */
   :root {
-    --bg: #0e1417;
-    --panel: #141c20;
-    --ink: #e6eef0;
-    --muted: #8a9ba3;
-    --grid: #1f2b31;
-    --grid-strong: #2e3e46;
-    --accent: #5ec8c0;
-    --accent-ink: #062321;
-    --good: #5fd6a0;
-    --warn: #f0c75e;
-    --bad: #ff7a6b;
-    --band: rgba(94, 200, 192, 0.10);
-    --band-strong: rgba(94, 200, 192, 0.22);
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    --sans: "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif;
-    color-scheme: dark;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f2f5f4;
-      --panel: #ffffff;
-      --ink: #12201f;
-      --muted: #587068;
-      --grid: #e1e8e6;
-      --grid-strong: #b9c7c3;
-      --accent: #0b7a75;
-      --accent-ink: #ffffff;
-      --good: #14855a;
-      --warn: #b27500;
-      --bad: #c4402f;
-      --band: rgba(11, 122, 117, 0.09);
-      --band-strong: rgba(11, 122, 117, 0.20);
-      color-scheme: light;
-    }
+    --panel: var(--surface);
+    --ink: var(--fg);
+    --grid: var(--surface-2);
+    --grid-strong: var(--line);
+    --accent-ink: var(--on-accent);
+    --mono: var(--font-display);
+    --sans: var(--font-body);
   }
 
   * { box-sizing: border-box; }
@@ -41,7 +15,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font: 15px/1.4 var(--sans);
+    font: 15px/1.4 var(--font-body);
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
     padding-top: env(safe-area-inset-top, 0px);
@@ -60,7 +34,7 @@
   .app > * { flex: none; }          /* on a short screen only the plot gives way, and the page scrolls */
   .app > .plot { flex: 1 1 auto; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  h1 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--grid-strong); display: inline-block; }
   .status[data-s="listening"] i { background: var(--accent); }
@@ -68,7 +42,7 @@
   .status[data-s="error"] i { background: var(--bad); }
 
   .readout { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 20px; }
-  .note { font-family: var(--mono); font-size: clamp(48px, 12vw, 72px); font-weight: 600; line-height: 1; min-width: 2.6ch; transition: color .15s; }
+  .note { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(48px, 12vw, 72px); font-weight: 600; line-height: 1; min-width: 2.6ch; transition: color .15s; }
   .note[data-long="true"] { font-size: clamp(36px, 9.5vw, 54px); }
   .readout[data-q="idle"] .note { color: var(--grid-strong); }
   .readout[data-q="good"] .note { color: var(--good); }
@@ -90,7 +64,7 @@
   .meter .pin[data-q="bad"] { background: var(--bad); opacity: 1; }
   .meter .lab { position: absolute; top: 22px; font-size: 10px; color: var(--muted); transform: translateX(-50%); font-family: var(--mono); }
 
-  .plot { position: relative; flex: 1; min-height: clamp(260px, 46vh, 520px); border: 1px solid var(--grid); border-radius: 10px; background: var(--panel); overflow: hidden; }
+  .plot { position: relative; flex: 1; min-height: clamp(260px, 46vh, 520px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
   .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; pointer-events: none; }
   .empty .empty-box { display: grid; gap: 14px; justify-items: center; }
@@ -100,9 +74,9 @@
 
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
   button, select, input { font: inherit; color: inherit; }
-  .go { appearance: none; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 700; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-width: 9.5em; }
+  .go { appearance: none; border: 0; border-radius: 999px; padding: 12px 22px; font-family: var(--font-display); font-weight: 700; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-width: 9.5em; }
   .go[data-on="true"] { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--grid-strong); }
-  .btn { appearance: none; border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 600; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--grid-strong); cursor: pointer; }
+  .btn { appearance: none; border: 0; border-radius: 999px; padding: 11px 16px; font-family: var(--font-display); font-weight: 600; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--grid-strong); cursor: pointer; }
   .btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 700; min-width: 6.5em; }
   .btn.primary[data-on="true"] { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--grid-strong); }
   .btn.small { padding: 8px 12px; font-size: 13px; justify-self: start; }
@@ -118,7 +92,7 @@
   .lyric-line .cur.fixing { text-overflow: clip; }
   .lyric-line .fix { appearance: none; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 6px 0; }
   .lyric-line .fix[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
-  .result { border: 1px solid var(--grid-strong); border-radius: 10px; background: var(--panel); padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; }
+  .result { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; }
   .result p { margin: 0; color: var(--muted); }
   .res-top { display: flex; align-items: baseline; gap: 12px; }
   .res-score { font-family: var(--mono); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; }
@@ -151,11 +125,9 @@
   .lyric-line .cur.spelling span { border-bottom: 1px solid var(--accent); }
   .lyric-line .spell-input { font: inherit; color: var(--ink); background: var(--surface, transparent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 2px; width: auto; min-width: 3ch; }
 
-  .modes { display: flex; width: 100%; max-width: 360px; gap: 0; margin: 2px 0 6px; }
-  .modes .btn { flex: 1; border-radius: 0; }
-  .modes .btn:first-child { border-radius: 10px 0 0 10px; }
-  .modes .btn:last-child { border-radius: 0 10px 10px 0; }
-  .modes .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 700; }
+  .modes { display: flex; width: 100%; max-width: 360px; gap: 3px; margin: 2px 0 6px; background: var(--surface-2); border-radius: var(--radius-sm); padding: 3px; }
+  .modes .btn { flex: 1; border-radius: 8px; box-shadow: none; color: var(--muted); font-family: var(--font-body); font-weight: 500; min-height: 40px; padding: 9px 4px; }
+  .modes .btn[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
   #exPanel.pinned summary { display: none; }
   #exPanel.pinned .grid { padding-top: 0; }
   #exPanel[hidden] { display: none; }
@@ -220,15 +192,6 @@
     .lyric-line .cur span { transition: none; }
   }
 
-  /* Accent colours (the default is teal) */
-  :root[data-accent="blue"] { --accent: #6aa9ff; --accent-ink: #06182e; --band: rgba(106, 169, 255, 0.10); --band-strong: rgba(106, 169, 255, 0.22); }
-  :root[data-accent="violet"] { --accent: #b49cff; --accent-ink: #1a1033; --band: rgba(180, 156, 255, 0.10); --band-strong: rgba(180, 156, 255, 0.22); }
-  :root[data-accent="rose"] { --accent: #f58fb7; --accent-ink: #330a1a; --band: rgba(245, 143, 183, 0.10); --band-strong: rgba(245, 143, 183, 0.22); }
-  @media (prefers-color-scheme: light) {
-    :root[data-accent="blue"] { --accent: #1f5fbf; --accent-ink: #ffffff; --band: rgba(31, 95, 191, 0.09); --band-strong: rgba(31, 95, 191, 0.20); }
-    :root[data-accent="violet"] { --accent: #5a3fc0; --accent-ink: #ffffff; --band: rgba(90, 63, 192, 0.09); --band-strong: rgba(90, 63, 192, 0.20); }
-    :root[data-accent="rose"] { --accent: #b0305f; --accent-ink: #ffffff; --band: rgba(176, 48, 95, 0.09); --band-strong: rgba(176, 48, 95, 0.20); }
-  }
   .btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 700; }
 
   /* Focus mode: only the plot, the lyrics and the playback controls stay. */

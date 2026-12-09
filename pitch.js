@@ -1,4 +1,4 @@
-/* Pitch detection for Pitch Trace: YIN with parabolic interpolation.
+/* Pitch detection for Pitch: YIN with parabolic interpolation.
  * Classic script (works from file://) that also exports for Node tests. */
 (function (root) {
   'use strict';

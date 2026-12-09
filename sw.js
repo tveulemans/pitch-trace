@@ -1,10 +1,17 @@
-/* Service worker for Pitch Trace.
+/* Service worker for Pitch.
  * Network first, so a new deploy shows up on the next load; the cache is the
  * offline fallback. Bump CACHE only if you rename or remove files. */
-const CACHE = 'pitch-trace-v31';
+const CACHE = 'pitch-trace-v32';
 const CORE = [
   './',
   'index.html',
+  'kit/kit.css',
+  'kit/fonts/inter-latin-400-normal.woff2',
+  'kit/fonts/inter-latin-500-normal.woff2',
+  'kit/fonts/inter-latin-600-normal.woff2',
+  'kit/fonts/space-grotesk-latin-500-normal.woff2',
+  'kit/fonts/space-grotesk-latin-600-normal.woff2',
+  'kit/fonts/space-grotesk-latin-700-normal.woff2',
   'styles.css',
   'pitch.js',
   'midi.js',

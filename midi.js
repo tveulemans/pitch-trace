@@ -1,4 +1,4 @@
-/* Standard MIDI File reader for Pitch Trace.
+/* Standard MIDI File reader for Pitch.
  * Turns a .mid file into parts with note times in seconds, plus a bar grid.
  * No dependencies. Classic script (works from file://) that also exports for Node tests. */
 (function (root) {

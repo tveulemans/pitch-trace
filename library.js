@@ -1,4 +1,4 @@
-/* Song library for Pitch Trace: keeps loaded MIDI files in this browser (IndexedDB).
+/* Song library for Pitch: keeps loaded MIDI files in this browser (IndexedDB).
  * Nothing is uploaded anywhere. Every call can fail (private windows, blocked storage),
  * so callers treat the library as optional. */
 (function (root) {
