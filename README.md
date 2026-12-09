@@ -1,4 +1,4 @@
-# Pitch Trace
+# Pitch
 
 A pitch trainer for practising choir parts. It runs in the browser, needs no server and no account, and can be installed on a phone like an app.
 

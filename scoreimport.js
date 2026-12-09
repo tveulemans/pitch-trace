@@ -1,4 +1,4 @@
-/* Score import for Pitch Trace: reads MusicXML (.musicxml, .xml, compressed .mxl) and MuseScore files (.mscz, .mscx)
+/* Score import for Pitch: reads MusicXML (.musicxml, .xml, compressed .mxl) and MuseScore files (.mscz, .mscx)
  * and writes them out as a Standard MIDI File, which the app then handles like any other song. Going through MIDI keeps
  * the rest of the app (library, sync, playback, scoring) unchanged, and unlike a MIDI exported by MuseScore, every
  * voice keeps its own lyrics. Repeats are played out, and the verse follows the pass (verse 2 on the second time).
