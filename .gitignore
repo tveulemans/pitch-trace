@@ -6,3 +6,6 @@ node_modules/
 *.kar
 *.mscz
 *.mscx
+android/
+www/
+signing/
