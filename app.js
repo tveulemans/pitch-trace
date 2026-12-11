@@ -797,7 +797,7 @@
         const x = xOf(b.sec);
         if (x >= L && x <= L + pw) {
           const here = b.sec <= now && now < b.endSec;       // the bar being sung is picked out
-          c.strokeStyle = here ? col.muted : col.gridStrong; c.lineWidth = 1.5;
+          c.strokeStyle = col.gridStrong; c.lineWidth = here ? 2 : 1.5;      // never the playhead's colour, so it cannot pass for a second playhead
           c.beginPath(); c.moveTo(x, T - 5); c.lineTo(x, T + ph); c.stroke(); c.lineWidth = 1;
           if (b.n >= 1) { c.font = (here ? '700 ' : '') + '11px ' + MONO; c.fillStyle = here ? col.ink : col.muted; c.fillText(String(b.n), x + 4, T - 7); c.font = '10px ' + MONO; }
         }
@@ -816,8 +816,12 @@
     }
 
     // Playhead (the right edge in the free tuner).
-    c.strokeStyle = col.muted; c.lineWidth = score ? 1.5 : 1;
+    c.strokeStyle = score ? col.accent : col.muted; c.lineWidth = score ? 2 : 1;
     c.beginPath(); c.moveTo(phx, score ? T - 5 : T); c.lineTo(phx, T + ph); c.stroke();
+    if (score) {      // a small marker on top makes the fixed playhead unmistakable next to the moving bar lines
+      c.fillStyle = col.accent;
+      c.beginPath(); c.moveTo(phx - 5, T - 11); c.lineTo(phx + 5, T - 11); c.lineTo(phx, T - 4); c.closePath(); c.fill();
+    }
 
     c.save();
     c.beginPath(); c.rect(L, T, pw, ph); c.clip();
@@ -865,7 +869,7 @@
         if (x2 >= L) {
           const age = clamp((x2 - L) / Math.max(1, phx - L), 0, 1);
           const slope = Math.abs(p.m - prev.m) / Math.max(0.01, p.t - prev.t);    // semitones per second
-          c.globalAlpha = 0.06 + 0.94 * age * age;                                  // the tail fades out smoothly
+          c.globalAlpha = 0.12 + 0.88 * clamp(age / 0.4, 0, 1);                    // full strength for most of the way, fading only near the left edge
           c.lineWidth = 3.8 - 2 * clamp((slope - 3) / 20, 0, 1);                    // thinner on fast glides, full when held
           c.strokeStyle = colorForE(p.e);
           c.beginPath(); c.moveTo(xOf(prev.t), yOf(prev.m)); c.lineTo(x2, yOf(p.m)); c.stroke();
