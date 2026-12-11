@@ -136,11 +136,20 @@
             <option value="memory">Listen first, sing from memory</option>
           </select>
         </label>
+        <label class="field" id="exLenField" hidden>Note length
+          <select id="exLen">
+            <option value="5">5 seconds</option>
+            <option value="8">8 seconds</option>
+            <option value="12">12 seconds</option>
+          </select>
+        </label>
+        <label class="field" data-ex hidden>Lowest note <select id="exLo"></select></label>
+        <label class="field" data-ex hidden>Highest note <select id="exHi"></select></label>
         <div class="field" style="display:grid;gap:6px;justify-items:start">
           <button class="btn primary" id="exGo" type="button">Start exercise</button>
           <span id="exNote" aria-live="polite"></span>
         </div>
-        <p class="help">Simple warm-ups made for your range: each one is repeated higher and lower, so the notes stay within the lowest and highest note you set. Set the note length and the lowest and highest note under Settings. Each exercise has the syllables under the grid.</p>
+        <p class="help">Simple warm-ups made for your range: each one is repeated higher and lower, within the lowest and highest note you set. The syllables are shown under the grid.</p>
       </div>
     </details>
     <details class="settings" id="progPanel">
@@ -163,112 +172,140 @@
     </details>
     <details class="settings">
       <summary>Settings</summary>
-      <div class="grid">
-        <label class="field">Accent colour
-          <select id="accent">
-            <option value="teal">Teal</option>
-            <option value="blue">Blue</option>
-            <option value="violet">Violet</option>
-            <option value="rose">Rose</option>
-          </select>
-        </label>
-        <label class="field">Audio delay (ms) <input type="number" id="latency" inputmode="numeric" min="0" max="500" step="10" value="0"></label>
-        <div class="field wide" id="syncBox">
-          <strong>Sync between devices</strong>
-          <p class="range-info">Keeps your songs, progress and main settings in a private GitHub repository, so your phone and computer share them. Create a fine-grained access token for that one repository, with "Contents: read and write", and paste it on each device.</p>
-          <label class="field">Repository <input type="text" id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" value="tveulemans/pitch-trace-data"></label>
-          <label class="field">Token <input type="password" id="syncToken" autocomplete="off" placeholder="github_pat_…"></label>
-          <div class="row"><button class="btn small" id="syncSave" type="button">Save and sync</button> <button class="btn small" id="syncNow" type="button">Sync now</button> <button class="btn small" id="syncOff" type="button">Turn off</button></div>
-          <p class="range-info" id="syncMsg" aria-live="polite">Sync is off.</p>
+
+      <details class="group">
+        <summary>Display</summary>
+        <div class="rows">
+          <label class="field">Accent colour
+            <select id="accent">
+              <option value="teal">Teal</option>
+              <option value="blue">Blue</option>
+              <option value="violet">Violet</option>
+              <option value="rose">Rose</option>
+            </select>
+          </label>
+          <label class="field">Time window
+            <select id="win">
+              <option value="6">6 seconds</option>
+              <option value="12" selected>12 seconds</option>
+              <option value="24">24 seconds</option>
+            </select>
+          </label>
+          <label class="field">Note names
+            <select id="names">
+              <option value="letters">C D E F G A B</option>
+              <option value="solfege">Do Re Mi Fa Sol La Si</option>
+            </select>
+          </label>
+          <label class="field">Octave number (Mi3 instead of Mi)
+            <input type="checkbox" id="octNum" checked>
+          </label>
+          <label class="field">Staff lines of
+            <select id="staff">
+              <option value="off">No clef</option>
+              <option value="bass">Bass clef (clé de fa)</option>
+              <option value="treble">Treble clef (clé de sol)</option>
+            </select>
+          </label>
+          <label class="field">Show lyrics
+            <input type="checkbox" id="lyrics" checked>
+          </label>
+          <label class="field">Lyrics under the notes
+            <input type="checkbox" id="lyricLane">
+          </label>
         </div>
-        <div class="field wide"><button class="btn small" id="latencyTap" type="button">Measure by tapping</button>
-          <p class="range-info" id="latencyMsg" hidden></p>
-          <p class="range-info">Bluetooth headphones and some phones play sound late. Your voice then looks late too. This shifts your line back by that delay.</p></div>
-        <label class="field" id="exLenField" hidden>Exercise: note length
-          <select id="exLen">
-            <option value="5">5 seconds</option>
-            <option value="8">8 seconds</option>
-            <option value="12">12 seconds</option>
-          </select>
-        </label>
-        <label class="field" data-ex hidden>Exercise: lowest note <select id="exLo"></select></label>
-        <label class="field" data-ex hidden>Exercise: highest note <select id="exHi"></select></label>
-        <label class="field">Count-in
-          <input type="checkbox" id="countIn" checked>
-        </label>
-        <label class="field">Hear my part
-          <input type="checkbox" id="guideMine" checked>
-        </label>
-        <label class="field" id="othersField" hidden>Hear other parts
-          <input type="checkbox" id="guideOthers" checked>
-        </label>
-        <label class="field">Note names
-          <select id="names">
-            <option value="letters">C D E F G A B</option>
-            <option value="solfege">Do Re Mi Fa Sol La Si</option>
-          </select>
-        </label>
-        <label class="field">Show octave number (Mi3 instead of Mi)
-          <input type="checkbox" id="octNum" checked>
-        </label>
-        <label class="field">Highlight the staff lines of
-          <select id="staff">
-            <option value="off">No clef</option>
-            <option value="bass">Bass clef (clé de fa)</option>
-            <option value="treble">Treble clef (clé de sol)</option>
-          </select>
-        </label>
-        <label class="field">Show lyrics
-          <input type="checkbox" id="lyrics" checked>
-        </label>
-        <label class="field">Lyrics under the notes
-          <input type="checkbox" id="lyricLane">
-        </label>
-        <label class="field">Scoring level
-          <select id="level">
-            <option value="1">1: within 2 semitones</option>
-            <option value="2">2: within 1 semitone</option>
-            <option value="3">3: within 50 cents</option>
-            <option value="4">4: within 25 cents</option>
-            <option value="5">5: within 15 cents</option>
-          </select>
-        </label>
-        <label class="field">Octave
-          <select id="octave">
-            <option value="any">Any octave counts</option>
-            <option value="exact">Exact octave</option>
-          </select>
-        </label>
-        <div class="field" id="tempoField" hidden style="display:grid;gap:4px">
-          <label class="field">Tempo <input type="number" id="tempoPct" min="25" max="400" step="5" value="100" inputmode="numeric" style="width:5.5em"> % of the file</label>
-          <span id="tempoNote"></span>
+      </details>
+
+      <details class="group">
+        <summary>Microphone</summary>
+        <div class="rows">
+          <label class="field stack">Sensitivity
+            <input type="range" id="sens" min="0" max="100" value="50">
+          </label>
+          <div class="field stack">
+            <button class="btn small" id="calibrate" type="button">Set from room noise</button>
+            <span class="hint" id="calibNote" aria-live="polite">Finds the lowest threshold that ignores your room.</span>
+          </div>
+          <p class="hint">If quiet notes are missed, press "Set from room noise" while the room is quiet, or raise sensitivity. Lower it if background noise or a humming appliance triggers the trace.</p>
+          <label class="field">Boost quiet microphones
+            <input type="checkbox" id="agc">
+          </label>
+          <p class="hint">Turns on the phone's automatic gain: it helps with very quiet input but can make the room noise louder between notes.</p>
         </div>
-        <label class="field" id="pickupField" hidden>Pickup beats
-          <input type="number" id="pickup" min="0" max="16" step="0.5" value="0" inputmode="decimal" style="width:5em">
-        </label>
-        <label class="field">A4 =
-          <input type="number" id="a4" min="415" max="466" step="1" value="440" inputmode="numeric" style="width:5.5em"> Hz
-        </label>
-        <label class="field">Time window
-          <select id="win">
-            <option value="6">6 seconds</option>
-            <option value="12" selected>12 seconds</option>
-            <option value="24">24 seconds</option>
-          </select>
-        </label>
-        <label class="field" style="display:grid;gap:4px">Sensitivity
-          <input type="range" id="sens" min="0" max="100" value="50">
-        </label>
-        <div class="field" style="display:grid;gap:6px;justify-items:start">
-          <button class="btn small" id="calibrate" type="button">Set from room noise</button>
-          <span id="calibNote" aria-live="polite">Finds the lowest threshold that ignores your room.</span>
+      </details>
+
+      <details class="group">
+        <summary>Scoring</summary>
+        <div class="rows">
+          <label class="field">Scoring level
+            <select id="level">
+              <option value="1">1: within 2 semitones</option>
+              <option value="2">2: within 1 semitone</option>
+              <option value="3">3: within 50 cents</option>
+              <option value="4">4: within 25 cents</option>
+              <option value="5">5: within 15 cents</option>
+            </select>
+          </label>
+          <label class="field">Octave
+            <select id="octave">
+              <option value="any">Any octave counts</option>
+              <option value="exact">Exact octave</option>
+            </select>
+          </label>
+          <label class="field">A4 =
+            <span class="unit"><input type="number" id="a4" min="415" max="466" step="1" value="440" inputmode="numeric"> Hz</span>
+          </label>
+          <p class="hint">Pitches are sounding pitch in equal temperament.</p>
         </div>
-        <label class="field">Boost quiet microphones
-          <input type="checkbox" id="agc">
-        </label>
-        <button class="btn small" id="removeSong" type="button" hidden>Remove this song</button>
-        <p class="help">Load a score here: a MuseScore file (.mscz), MusicXML (.musicxml, .mxl) or a MIDI file. MusicXML and MuseScore files give each voice its own lyrics; MIDI exported from MuseScore may carry the soprano's lyrics on every part. Songs stay on this device only; nothing is uploaded. If the song starts with a pickup measure, enter its length in beats so bar numbers match your score. Pitches are sounding pitch in equal temperament. Use headphones with the guide tone, otherwise the microphone hears it too. If quiet notes are missed, press "Set from room noise" while the room is quiet, or raise sensitivity by hand. Lower it if background noise or a humming appliance triggers the trace. "Boost quiet microphones" turns on the phone's automatic gain; it helps with very quiet input but can make the room noise louder between notes.</p>
-      </div>
+      </details>
+
+      <details class="group">
+        <summary>Playback</summary>
+        <div class="rows">
+          <label class="field">Count-in
+            <input type="checkbox" id="countIn" checked>
+          </label>
+          <label class="field">Hear my part
+            <input type="checkbox" id="guideMine" checked>
+          </label>
+          <label class="field" id="othersField" hidden>Hear other parts
+            <input type="checkbox" id="guideOthers" checked>
+          </label>
+          <p class="hint">Use headphones with the guide tone, otherwise the microphone hears it too.</p>
+          <div class="field" id="tempoField" hidden>
+            <label class="field">Tempo
+              <span class="unit"><input type="number" id="tempoPct" min="25" max="400" step="5" value="100" inputmode="numeric"> % of the file</span>
+            </label>
+            <span class="hint" id="tempoNote"></span>
+          </div>
+          <label class="field" id="pickupField" hidden>Pickup beats
+            <input type="number" id="pickup" min="0" max="16" step="0.5" value="0" inputmode="decimal">
+          </label>
+          <p class="hint" id="pickupHint">If the song starts with a pickup measure, enter its length in beats so bar numbers match your score.</p>
+          <label class="field">Audio delay (ms)
+            <input type="number" id="latency" inputmode="numeric" min="0" max="500" step="10" value="0">
+          </label>
+          <div class="field stack"><button class="btn small" id="latencyTap" type="button">Measure by tapping</button>
+            <p class="hint" id="latencyMsg" hidden></p>
+            <p class="hint">Bluetooth headphones and some phones play sound late, so your voice then looks late too. This shifts your line back by that delay.</p></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary>Songs and sync</summary>
+        <div class="rows">
+          <p class="hint">Load a score with "Load score": a MuseScore file (.mscz), MusicXML (.musicxml, .mxl) or a MIDI file. MusicXML and MuseScore files give each voice its own lyrics; MIDI exported from MuseScore may carry the soprano's lyrics on every part. Songs stay on this device only; nothing is uploaded.</p>
+          <button class="btn small" id="removeSong" type="button" hidden>Remove this song</button>
+          <div class="field stack" id="syncBox">
+            <strong>Sync between devices</strong>
+            <p class="hint">Keeps your songs, progress and main settings in a private GitHub repository, so your phone and computer share them. Create a fine-grained access token for that one repository, with "Contents: read and write", and paste it on each device.</p>
+            <label class="field stack">Repository <input type="text" id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false" value="tveulemans/pitch-trace-data"></label>
+            <label class="field stack">Token <input type="password" id="syncToken" autocomplete="off" placeholder="github_pat_…"></label>
+            <div class="row"><button class="btn small" id="syncSave" type="button">Save and sync</button> <button class="btn small" id="syncNow" type="button">Sync now</button> <button class="btn small" id="syncOff" type="button">Turn off</button></div>
+            <p class="hint" id="syncMsg" aria-live="polite">Sync is off.</p>
+          </div>
+        </div>
+      </details>
     </details>
   </div>
 </div>
