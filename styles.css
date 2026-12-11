@@ -118,6 +118,27 @@
   .settings input[type="range"] { width: 100%; accent-color: var(--accent); }
   .settings .help { grid-column: 1 / -1; margin: 0; max-width: 68ch; }
 
+  /* Settings groups: a short list of titles; each opens to rows with the label on the left and the control on the right */
+  details.settings > summary { font-weight: 600; }
+  details.settings > details.group:first-of-type { margin-top: 10px; }
+  details.group { border-top: 1px solid var(--grid); }
+  details.group:last-of-type { border-bottom: 1px solid var(--grid); }
+  details.group > summary { width: auto; padding: 13px 2px; color: var(--ink); font-size: 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-right: 4px; }
+  details.group[open] > summary::after { transform: rotate(-135deg); }
+  .rows { display: grid; gap: 14px; padding: 2px 2px 16px; }
+  .rows > .field, .rows .field:not(.stack) { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .rows .field > :is(select, input:not([type="checkbox"]), .unit) { margin-left: auto; max-width: 58%; }
+  .rows .field.stack { display: grid; gap: 6px; justify-items: stretch; }
+  .rows .field.stack > :is(input, select) { max-width: none; margin-left: 0; width: 100%; }
+  .rows .field.stack > button { justify-self: start; }
+  .rows .unit { display: inline-flex; align-items: center; gap: 6px; }
+  .rows input[type="number"] { width: 5.5em; }
+  .rows #syncBox { padding-top: 4px; border-top: 1px solid var(--grid); }
+  .rows #syncBox .field.stack > input { max-width: none; }
+  .hint { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
   .msg { margin: 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--bad) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); font-size: 14px; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -198,7 +219,7 @@
   .focus-btn { position: absolute; top: 6px; right: 6px; z-index: 2; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 8px; border: 1px solid var(--grid); background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--muted); cursor: pointer; }
   .focus-btn:hover, .focus-btn[aria-pressed="true"] { color: var(--ink); border-color: var(--grid-strong); }
   body.focus .top, body.focus .modes, body.focus .readout, body.focus .meter, body.focus .controls,
-  body.focus .range-info, body.focus #loopRow, body.focus #syncBox { display: none !important; }
+  body.focus .range-info, body.focus #loopRow, body.focus #syncBox, body.focus .hint { display: none !important; }
   body.focus .app { padding-block: 8px; gap: 8px; }
   body.focus .app > .plot { min-height: 0; }
 
@@ -208,3 +229,4 @@
   .songrow #load { margin-left: auto; white-space: nowrap; }
   .transport .go { min-width: 0; padding: 11px 16px; }
   body.focus .transport .opts { display: none !important; }
+  #pickupField[hidden] + .hint { display: none !important; }
