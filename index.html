@@ -152,11 +152,11 @@
         <p class="help">Simple warm-ups made for your range: each one is repeated higher and lower, within the lowest and highest note you set. The syllables are shown under the grid.</p>
       </div>
     </details>
-    <details class="settings" id="progPanel">
+    <details class="settings section" id="progPanel">
       <summary>Progress</summary>
-      <div class="grid">
-        <label class="field"><span id="progItemLabel">Song</span> <select id="progItem"></select></label>
-        <label class="field">Show
+      <div class="rows">
+        <label class="field stack"><span id="progItemLabel">Song</span> <select id="progItem"></select></label>
+        <label class="field stack">Show
           <select id="progMetric">
             <option value="distance">Typical distance from the note (semitones)</option>
             <option value="found">Notes found (%)</option>
@@ -164,13 +164,13 @@
             <option value="wobble">Steadiness inside a note (semitones)</option>
           </select>
         </label>
-        <canvas id="progCv" style="grid-column:1/-1;width:100%;height:190px;display:block;background:var(--panel);border:1px solid var(--grid);border-radius:10px"></canvas>
-        <p class="help" id="progSummary" style="color:var(--ink)"></p>
-        <p class="help" id="progInfo"></p>
+        <canvas id="progCv" style="width:100%;height:190px;display:block;background:var(--panel);border:1px solid var(--grid);border-radius:10px"></canvas>
+        <p class="hint" id="progSummary" style="color:var(--ink);font-size:13.5px"></p>
+        <p class="hint" id="progInfo"></p>
         <button class="btn small" id="progClear" type="button" hidden>Clear history of this item</button>
       </div>
     </details>
-    <details class="settings">
+    <details class="settings section">
       <summary>Settings</summary>
 
       <details class="group">
