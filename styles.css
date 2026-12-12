@@ -119,8 +119,18 @@
   .settings .help { grid-column: 1 / -1; margin: 0; max-width: 68ch; }
 
   /* Settings groups: a short list of titles; each opens to rows with the label on the left and the control on the right */
-  details.settings > summary { font-weight: 600; }
-  details.settings > details.group:first-of-type { margin-top: 10px; }
+  /* Progress and Settings are cards of their own, with room around them */
+  details.section { margin: 28px 0 8px; padding: 0 16px; background: color-mix(in srgb, var(--panel) 55%, transparent); border: 1px solid var(--grid); border-radius: 14px; }
+  details.section > summary { width: auto; padding: 16px 0; color: var(--ink); font-size: 15px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.section > summary::-webkit-details-marker { display: none; }
+  details.section > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-right: 4px; }
+  details.section[open] > summary::after { transform: rotate(-135deg); }
+  details.section[open] > summary { border-bottom: 1px solid var(--grid); }
+  details.section > .rows { padding-top: 16px; padding-bottom: 20px; }
+  details.section > details.group:first-of-type { border-top: 0; }
+  details.section > details.group:last-of-type { border-bottom: 0; }
+  details.section > details.group > summary { padding-top: 15px; padding-bottom: 15px; }
+  .app { padding-bottom: 40px; }
   details.group { border-top: 1px solid var(--grid); }
   details.group:last-of-type { border-bottom: 1px solid var(--grid); }
   details.group > summary { width: auto; padding: 13px 2px; color: var(--ink); font-size: 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -130,7 +140,7 @@
   .rows { display: grid; gap: 14px; padding: 2px 2px 16px; }
   .rows > .field, .rows .field:not(.stack) { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .rows .field > :is(select, input:not([type="checkbox"]), .unit) { margin-left: auto; max-width: 58%; }
-  .rows .field.stack { display: grid; gap: 6px; justify-items: stretch; }
+  .rows .field.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: stretch; }
   .rows .field.stack > :is(input, select) { max-width: none; margin-left: 0; width: 100%; }
   .rows .field.stack > button { justify-self: start; }
   .rows .unit { display: inline-flex; align-items: center; gap: 6px; }
