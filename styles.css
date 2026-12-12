@@ -22,13 +22,13 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .app {
-    height: 100%;
+    min-height: 100%;        /* grows with the content, so the bottom padding below Settings is real space */
     max-width: 980px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-block: 12px;
+    padding-block: 12px 56px;
   }
 
   .app > * { flex: none; }          /* on a short screen only the plot gives way, and the page scrolls */
@@ -120,7 +120,7 @@
 
   /* Settings groups: a short list of titles; each opens to rows with the label on the left and the control on the right */
   /* Progress and Settings are cards of their own, with room around them */
-  details.section { margin: 28px 0 8px; padding: 0 16px; background: color-mix(in srgb, var(--panel) 55%, transparent); border: 1px solid var(--grid); border-radius: 14px; }
+  details.section { margin: 6px 0 0; padding: 0 16px; background: color-mix(in srgb, var(--panel) 55%, transparent); border: 1px solid var(--grid); border-radius: 14px; }
   details.section > summary { width: auto; padding: 16px 0; color: var(--ink); font-size: 15px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   details.section > summary::-webkit-details-marker { display: none; }
   details.section > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-right: 4px; }
@@ -130,7 +130,6 @@
   details.section > details.group:first-of-type { border-top: 0; }
   details.section > details.group:last-of-type { border-bottom: 0; }
   details.section > details.group > summary { padding-top: 15px; padding-bottom: 15px; }
-  .app { padding-bottom: 40px; }
   details.group { border-top: 1px solid var(--grid); }
   details.group:last-of-type { border-bottom: 1px solid var(--grid); }
   details.group > summary { width: auto; padding: 13px 2px; color: var(--ink); font-size: 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
