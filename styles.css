@@ -28,7 +28,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-block: 12px 18px;
+    padding-block: 12px 36px;
   }
 
   .app > * { flex: none; }          /* on a short screen only the plot gives way, and the page scrolls */

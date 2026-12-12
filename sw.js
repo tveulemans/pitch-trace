@@ -1,7 +1,7 @@
 /* Service worker for Pitch.
  * Network first, so a new deploy shows up on the next load; the cache is the
  * offline fallback. Bump CACHE only if you rename or remove files. */
-const CACHE = 'pitch-trace-v37';
+const CACHE = 'pitch-trace-v38';
 const CORE = [
   './',
   'index.html',
